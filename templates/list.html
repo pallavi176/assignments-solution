@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Lista zadań</title>
+  </head>
+  <body>
+    <h1>Lista zadań</h1>
+    {% if query %}
+    <p>Wyniki dla: <strong>{{ query }}</strong></p>
+    {% endif %}
+    <ul>
+      {% for it in items %}
+      <li><a href="/assignment/{{ it.id }}">{{ it.title }}</a> — {{ it.student }} ({{ it.created_at }})</li>
+      {% endfor %}
+    </ul>
+    <p><a href="/">Wyślij nowe zadanie</a></p>
+  </body>
+</html>
