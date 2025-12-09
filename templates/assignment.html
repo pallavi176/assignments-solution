@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ a.title }}</title>
+  </head>
+  <body>
+    <h1>{{ a.title }}</h1>
+    <p><strong>Student:</strong> {{ a.student }}</p>
+    <p><strong>Submitted:</strong> {{ a.created_at }}</p>
+    <h2>Treść</h2>
+    <pre style="white-space: pre-wrap;">{{ a.content }}</pre>
+
+    <h2>Feedback</h2>
+    {% if a.feedback %}
+      <pre style="white-space: pre-wrap;">{{ a.feedback }}</pre>
+    {% else %}
+      <p>Brak jeszcze feedbacku.</p>
+    {% endif %}
+
+    <p><a href="/assignments">Powrót do listy</a></p>
+  </body>
+</html>
